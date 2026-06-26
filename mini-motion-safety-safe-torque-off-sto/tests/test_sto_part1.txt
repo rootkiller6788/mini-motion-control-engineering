@@ -1,0 +1,16 @@
+#include <stdio.h>
+#include <math.h>
+#include <string.h>
+#include "sto_core.h"
+#include "sto_channel.h"
+#include "sto_diagnostics.h"
+#include "sto_edm.h"
+#include "sto_safety_function.h"
+#include "sto_timing.h"
+
+#define EPS 1e-9
+static int passed = 0, failed = 0;
+#define T(n,c) do{ if(c){passed++;}else{printf("FAIL: %s
+",n);failed++;} }while(0)
+#define TN(n,v,e,t) do{ if(fabs((v)-(e))<=(t)){passed++;}else{printf("FAIL: %s (got %e, exp %e)
+",n,v,e);failed++;} }while(0)

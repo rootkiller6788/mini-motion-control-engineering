@@ -1,0 +1,50 @@
+/** sto_safety_function.c */
+#include "sto_safety_function.h"
+#include "sto_core.h"
+#include <math.h>
+#include <string.h>
+
+void sto_sf_spec_init_sto(STO_SafetyFunctionSpec *spec) {
+    if (!spec) return;
+    memset(spec, 0, sizeof(*spec));
+    spec->type = STO_SF_STO;
+    spec->name = "Safe Torque Off (STO)";
+    spec->description = "Immediate removal of motor torque. Motor coasts to stop.";
+    spec->required_sil = SIL_2;
+    spec->required_pl = PL_d;
+    spec->demand_mode = DEMAND_MODE_LOW;
+    spec->max_response_time_ms = 10.0;
+    spec->max_restart_time_ms = 500.0;
+    spec->requires_manual_reset = false;
+    spec->requires_edm = false;
+    spec->min_channels = 1;
+    spec->min_hft = 0;
+    spec->min_dc = 0.60;
+    spec->min_sff = 0.60;
+    spec->proof_test_interval_h = 8760.0;
+    spec->mission_time_h = 175200.0;
+    spec->fault_reaction_required = true;
+    spec->process_safety_time_ms = 100.0;
+}
+
+void sto_sf_spec_init_ss1(STO_SafetyFunctionSpec *spec) {
+    sto_sf_spec_init_sto(spec);
+    spec->type = STO_SF_SS1;
+    spec->name = "Safe Stop 1 (SS1)";
+    spec->description = "Controlled deceleration followed by STO after time delay.";
+    spec->max_response_time_ms = 2000.0;
+    spec->requires_edm = true;
+    spec->min_channels = 2;
+    spec->min_hft = 1;
+    spec->min_dc = 0.90;
+}
+
+void sto_sf_spec_init_sbc(STO_SafetyFunctionSpec *spec) {
+    sto_sf_spec_init_sto(spec);
+    spec->type = STO_SF_SBC;
+    spec->name = "Safe Brake Control (SBC)";
+    spec->description = "Control of external holding brake for safety purposes.";
+    spec->requires_edm = true;
+    spec->min_channels = 2;
+    spec->min_hft = 1;
+}

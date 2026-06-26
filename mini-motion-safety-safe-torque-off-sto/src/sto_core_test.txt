@@ -1,0 +1,12 @@
+/**
+ * sto_core.c - Safe Torque Off (STO) Core Implementation
+ *
+ * Implements fundamental STO safety computations:
+ * PFDavg, PFH, SIL/PL determination, SFF, HFT, CCF assessment.
+ *
+ * Reference: IEC 61508-6:2010 Annex B, ISO 13849-1:2015
+ */
+#include "sto_core.h"
+#include <math.h>
+#include <string.h>
+#include <stdio.h>
